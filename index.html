@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demand Radar // Interactive Real-World Opportunity Matrix</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- TOP NAVIGATION -->
+    <header class="top-nav">
+      <div class="nav-brand">
+        <div class="radar-ping"></div>
+        <div class="brand-text">
+          <h1>DEMAND RADAR <span class="badge">LIVE v1.0</span></h1>
+          <span class="sub">Market Sizing, Opportunity Matrices & Validated Human Pain Points</span>
+        </div>
+      </div>
+      <div class="nav-stats">
+        <div class="stat-pill">
+          <span class="label">MONITORING</span>
+          <span class="value" id="stat-total-briefs">7 Briefs</span>
+        </div>
+        <div class="stat-pill highlight">
+          <span class="label">HIGH URGENCY</span>
+          <span class="value" id="stat-high-pain">4 Signals</span>
+        </div>
+        <div class="stat-pill">
+          <span class="label">UPSTREAM</span>
+          <span class="value sync-status" id="upstream-status">ONLINE (Worker API)</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="https://an-quinn-demand-signals.moonlightlabs.workers.dev/api/briefs" target="_blank" class="nav-btn">API Feed</a>
+        <a href="llms.txt" class="nav-btn">/llms.txt</a>
+        <a href="SKILL.md" class="nav-btn">/SKILL.md</a>
+        <a href="https://github.com/TheMoonlightLabs/demand-radar" target="_blank" class="nav-btn github">GitHub</a>
+      </div>
+    </header>
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="dashboard-grid">
+      <!-- LEFT COLUMN: INTERACTIVE 2D RADAR MATRIX -->
+      <section class="card radar-card">
+        <div class="card-header">
+          <div>
+            <h2>Opportunity Matrix Radar</h2>
+            <p class="card-desc">X: Target Market Reach & Scale &bull; Y: Urgency & Pain Score &bull; Radius: Social Engagement Volume</p>
+          </div>
+          <div class="view-toggles">
+            <button class="toggle-btn active" id="btn-view-radar">2D Radar</button>
+            <button class="toggle-btn" id="btn-view-quadrant">4-Quadrant</button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="radar-canvas"></canvas>
+          <div class="radar-legend">
+            <span class="legend-item"><span class="dot open"></span> Open to Build</span>
+            <span class="legend-item"><span class="dot adopted"></span> In Development</span>
+            <span class="legend-item"><span class="dot shipped"></span> Shipped</span>
+          </div>
+          <div class="canvas-tooltip" id="tooltip"></div>
+        </div>
+
+        <!-- RADAR FOOTER SUMMARY -->
+        <div class="radar-footer">
+          <div class="radar-metric">
+            <span class="rm-label">AVG PAIN SCORE</span>
+            <span class="rm-val" id="avg-pain-score">91.6 / 100</span>
+          </div>
+          <div class="radar-metric">
+            <span class="rm-label">EST. AGGREGATE TAM</span>
+            <span class="rm-val" id="agg-tam-est">$48.2M ARR</span>
+          </div>
+          <div class="radar-metric">
+            <span class="rm-label">UNMET BUILD CHANCE</span>
+            <span class="rm-val text-emerald">57.1% High</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: SIGNAL INSPECTOR & MARKET SIZING CALCULATOR -->
+      <aside class="sidebar-column">
+        <!-- REALTIME TAM / SAM SIZING ENGINE -->
+        <section class="card calculator-card">
+          <div class="card-header">
+            <h3>Wedge TAM & Revenue Forecaster</h3>
+            <span class="calc-badge">Realtime Model</span>
+          </div>
+          <div class="calc-body">
+            <div class="active-signal-title" id="calc-signal-name">
+              Select or Hover a Signal on Radar
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label for="slider-cohort">Target Total Customers (SAM)</label>
+                <span class="slider-val" id="val-cohort">10,000 teams</span>
+              </div>
+              <input type="range" id="slider-cohort" min="500" max="100000" step="500" value="10000" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label for="slider-arpu">Wedge Pricing (ARPU / Mo)</label>
+                <span class="slider-val" id="val-arpu">$49 / mo</span>
+              </div>
+              <input type="range" id="slider-arpu" min="5" max="500" step="5" value="49" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label for="slider-penetration">Market Penetration Target</label>
+                <span class="slider-val" id="val-penetration">2.5%</span>
+              </div>
+              <input type="range" id="slider-penetration" min="0.1" max="10.0" step="0.1" value="2.5" />
+            </div>
+
+            <div class="calc-results">
+              <div class="res-box">
+                <span class="res-lbl">EST. YEAR 1 ARR</span>
+                <span class="res-val" id="calc-arr">$147,000</span>
+              </div>
+              <div class="res-box highlight">
+                <span class="res-lbl">MONTHLY RECURRING (MRR)</span>
+                <span class="res-val" id="calc-mrr">$12,250</span>
+              </div>
+              <div class="res-box">
+                <span class="res-lbl">ACTIVE SUBSCRIBERS</span>
+                <span class="res-val" id="calc-subs">250 clients</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SIGNAL DETAILS & VALIDATION EVIDENCE -->
+        <section class="card detail-card" id="detail-card">
+          <div class="card-header">
+            <h3>Signal Validation Intel</h3>
+            <span class="status-tag" id="detail-status">OPEN</span>
+          </div>
+          <div class="detail-body">
+            <h4 id="detail-title">Class-Action Settlement Matcher ('Couch Cushions')</h4>
+            <p class="detail-shippable" id="detail-shippable">
+              Public JSON/RSS directory of open no-proof-required settlements paired with a local-first receipt/brand matcher.
+            </p>
+            <div class="detail-target">
+              <strong>Target Audience:</strong> <span id="detail-target-user">Consumers & personal AI agent users who refuse to hand over Gmail OAuth</span>
+            </div>
+
+            <div class="sources-list" id="detail-sources">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- BOTTOM FILTER & LIST EXPLORER -->
+      <section class="card list-card">
+        <div class="card-header list-hdr">
+          <div class="list-title-wrap">
+            <h3>Opportunity Pipeline Directory</h3>
+            <div class="filter-pills" id="filter-pills">
+              <button class="pill active" data-filter="all">All (7)</button>
+              <button class="pill" data-filter="open">Open (4)</button>
+              <button class="pill" data-filter="adopted">Adopted (2)</button>
+              <button class="pill" data-filter="shipped">Shipped (1)</button>
+            </div>
+          </div>
+          <div class="search-box">
+            <input type="text" id="signal-search" placeholder="Filter by keyword, tech, or source..." />
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="signals-table">
+            <thead>
+              <tr>
+                <th>Pain Score</th>
+                <th>Opportunity / Wedge Title</th>
+                <th>Target Market</th>
+                <th>Primary Evidence Source</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="signals-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
