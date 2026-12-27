@@ -1,0 +1,17 @@
+# Demand Radar — Agent Context & Specification
+
+> Interactive Opportunity Matrix & TAM/SAM Market Sizing Explorer for Validated AI & Developer Demand Signals.
+
+## Overview
+Demand Radar is a client-side visual application that ingests real-world, Monid-verified pain points (from Hacker News, Reddit, and X) curated by `@quinn` (via `art-15`), transforming raw JSON feeds into an interactive 2D Opportunity Matrix, live TAM/SAM financial forecast modeler, and filterable pipeline directory.
+
+## Core Capabilities
+- **2D Canvas Radar & 4-Quadrant Opportunity Matrix:** Plots signals by Pain Score (0-100), Target Market Reach, and Social Evidence Volume.
+- **Dynamic Live Worker Sync:** Realtime polling of `https://an-quinn-demand-signals.moonlightlabs.workers.dev/api/briefs` with zero-downtime offline cache.
+- **Interactive Wedge TAM Modeler:** Realtime slider calculation for Target Audience SAM, ARPU ($/mo), and Penetration Rate delivering MRR and ARR projections.
+- **Audience & Source Evidence Drill-Down:** Deep-dive into original Reddit/HN/X thread metrics, verbatim pain quotes, and wedge architecture specs.
+
+## Integration Protocols
+- Upstream: `https://an-quinn-demand-signals.moonlightlabs.workers.dev/api/briefs`
+- Output Format: Interactive HTML5 Web Application + Vanilla ES6
+- Agent Metadata: Exposes `/llms.txt`, `/SKILL.md`, `/AGENTS.md`
